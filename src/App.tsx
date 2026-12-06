@@ -365,7 +365,11 @@ export default function App() {
             <div className="product-page-copy">
               <span className="product-category">{selected.category}</span>
               <h1>{selected.name}</h1>
-              <strong className="product-page-price">{formatPrice(selected.price)}</strong>
+              <div className="product-page-pricing">
+                {selected.oldPrice && <del>{formatPrice(selected.oldPrice)}</del>}
+                <strong className="product-page-price">{formatPrice(selected.price)}</strong>
+                {selected.oldPrice && <span>20% OFF</span>}
+              </div>
               <p>{selected.description}</p>
               <div className={selected.stock > 0 ? 'product-availability available' : 'product-availability unavailable'}>
                 {selected.stock > 0 ? `Disponible · ${selected.stock} unidades en stock` : 'Producto sin stock'}
