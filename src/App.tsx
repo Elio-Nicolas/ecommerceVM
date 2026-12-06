@@ -190,6 +190,13 @@ export default function App() {
       </header>
 
       <main>
+        <section className="holiday-campaign" aria-label="Liquidación navideña de diciembre">
+          <span className="holiday-kicker">ESPECIAL NAVIDAD 2026</span>
+          <strong>Liquidamos diciembre</strong>
+          <span className="holiday-discount">20% OFF</span>
+          <p>En todos los productos · Hasta agotar stock</p>
+          <a href="#catalogo">Ver ofertas <ArrowIcon /></a>
+        </section>
         <section className="hero">
           <div className="hero-copy">
             <div className="eyebrow"><span className="eyebrow-line" /> TECNOLOGÍA PARA TU DÍA A DÍA</div>
