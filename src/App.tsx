@@ -274,6 +274,7 @@ export default function App() {
                     <img src={product.image} alt={product.name} loading="lazy" />
                     {product.stock <= 0 && <span className="product-stock-overlay">SIN STOCK</span>}
                     {product.badge && <span className="product-badge">{product.badge}</span>}
+                    {product.stock > 0 && <span className="seasonal-product-badge">LIQUIDACIÓN · 20% OFF</span>}
                     <span className="quick-view">Vista rápida <ArrowIcon /></span>
                   </button>
                   <div className="product-info">
