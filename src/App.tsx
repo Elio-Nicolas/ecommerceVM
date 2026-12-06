@@ -199,11 +199,11 @@ export default function App() {
         </section>
         <section className="hero">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-line" /> TECNOLOGÍA PARA TU DÍA A DÍA</div>
-            <h1>Pequeñas ideas.<br /><em>Grandes soluciones.</em></h1>
-            <p>Descubrí gadgets, accesorios y tecnología inteligente que hacen tu día más simple.</p>
-            <a className="primary-button" href="#catalogo">Explorar productos <ArrowIcon /></a>
-            <div className="hero-note"><span className="note-dot" /> Selección de productos prácticos y funcionales</div>
+            <div className="eyebrow"><span className="eyebrow-line" /> LIQUIDACIÓN DE FIN DE AÑO</div>
+            <h1>Esta Navidad,<br /><em>comprá mejor.</em></h1>
+            <p>Renová tus gadgets y accesorios con un 20% de descuento en toda la tienda. Precios especiales por diciembre.</p>
+            <a className="primary-button" href="#catalogo">Aprovechar el 20% OFF <ArrowIcon /></a>
+            <div className="hero-note"><span className="note-dot" /> Promoción válida durante diciembre o hasta agotar stock</div>
           </div>
           <div className="hero-visual hero-video-visual">
             <video
