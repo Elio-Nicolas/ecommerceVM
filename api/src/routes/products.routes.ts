@@ -46,7 +46,7 @@ productsRouter.get('/', async (req, res) => {
   ])
 
   res.json({
-    data: items.map(({ costPriceArs: _privateCost, ...item }) => item),
+    data: items.map(({ costPriceArs: _privateCost, ...item }) => applyDecemberLiquidation(item)),
     pagination: {
       page: query.page,
       limit: query.limit,
