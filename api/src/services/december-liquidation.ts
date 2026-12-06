@@ -20,7 +20,7 @@ export function applyDecemberLiquidationPrice(priceArs: number, now = new Date()
 export function applyDecemberLiquidation<T extends { priceArs: number; compareAtArs: number | null }>(
   product: T,
   now = new Date(),
-): T {
+) {
   if (!isDecemberLiquidationActive(now)) return product
   return {
     ...product,
