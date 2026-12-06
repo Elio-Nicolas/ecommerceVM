@@ -211,15 +211,16 @@ ordersRouter.post('/', createOrderLimiter, async (req, res) => {
       let subtotalArs = 0
       const snapshots = input.items.map((item) => {
         const product = byId.get(item.productId)!
-        subtotalArs += product.priceArs * item.quantity
+        const unitPriceArs = applyDecemberLiquidationPrice(product.priceArs)
+        subtotalArs += unitPriceArs * item.quantity
         return {
           productId: product.id,
           productName: product.name,
           productSku: product.sku,
-          unitPriceArs: product.priceArs,
+          unitPriceArs,
           unitCostArs: product.costPriceArs,
           quantity: item.quantity,
-          lineTotalArs: product.priceArs * item.quantity,
+          lineTotalArs: unitPriceArs * item.quantity,
           weightGrams: product.weightGrams,
           packageLengthCm: product.packageLengthCm,
           packageWidthCm: product.packageWidthCm,
