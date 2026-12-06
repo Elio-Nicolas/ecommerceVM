@@ -68,5 +68,5 @@ productsRouter.get('/:slug', async (req, res) => {
   }
 
   const { costPriceArs: _privateCost, ...publicProduct } = product
-  res.json({ data: publicProduct })
+  res.json({ data: applyDecemberLiquidation(publicProduct) })
 })
