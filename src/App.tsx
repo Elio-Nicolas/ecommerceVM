@@ -290,9 +290,9 @@ export default function App() {
           ) : <div className="empty-results"><strong>No encontramos productos.</strong><span>Probá con otra búsqueda o categoría.</span><button onClick={() => { setQuery(''); setCategory('Todos') }}>Ver todos los productos</button></div>}
         </section>
 
-        <section className="closing-banner">
-          <div><span className="eyebrow">TECNOLOGÍA SIN COMPLICACIONES</span><h2>Lo útil también<br /><em>puede sorprender.</em></h2></div>
-          <a href="#catalogo" className="banner-link">Descubrí la selección <ArrowIcon /></a>
+        <section className="closing-banner holiday-closing-banner">
+          <div><span className="eyebrow">ÚLTIMAS UNIDADES · DICIEMBRE 2026</span><h2>Regalate tecnología<br /><em>al mejor precio.</em></h2></div>
+          <a href="#catalogo" className="banner-link">Ver liquidación <ArrowIcon /></a>
           <span className="banner-decoration">TV</span>
         </section>
       </main>
