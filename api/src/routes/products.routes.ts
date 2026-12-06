@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { Prisma } from '@prisma/client'
 import { z } from 'zod'
 import { prisma } from '../lib/prisma'
+import { applyDecemberLiquidation } from '../services/december-liquidation'
 
 export const productsRouter = Router()
 
