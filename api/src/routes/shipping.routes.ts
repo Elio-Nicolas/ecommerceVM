@@ -6,6 +6,7 @@ import { getShippingSettingsPublic, getStoredOcaCredentials, getStoredAndreaniCr
 import { quoteOca, OcaError } from '../services/oca'
 import { quoteAndreani, AndreaniError } from '../services/andreani'
 import { shippingCartFingerprint } from '../services/shipping-fingerprint'
+import { applyDecemberLiquidationPrice } from '../services/december-liquidation'
 
 export const shippingRouter = Router()
 shippingRouter.get('/methods', async (_req, res) => res.json({ data: await getShippingSettingsPublic() }))
