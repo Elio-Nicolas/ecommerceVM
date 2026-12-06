@@ -13,6 +13,7 @@ import { deriveOrderAccessToken, hashOrderAccessToken, hasValidOrderAccessToken 
 import { sendRegretRequestConfirmationEmail } from '../services/order-email'
 import { getPaymentMethodSettings } from '../services/payment-method-settings'
 import { isPaymentMethodEnabled } from '../services/payment-method-availability'
+import { applyDecemberLiquidationPrice } from '../services/december-liquidation'
 
 export const ordersRouter = Router()
 
