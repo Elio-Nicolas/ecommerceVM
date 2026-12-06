@@ -256,8 +256,8 @@ export default function App() {
 
         <section className="catalog-section" id="catalogo">
           <div className="section-heading">
-            <div><div className="eyebrow"><span className="eyebrow-line" /> NUESTRA SELECCIÓN</div><h2>Encontrá algo <em>que te sirva.</em></h2></div>
-            <p>Soluciones simples, tecnología práctica y esos productos que no sabías que necesitabas.</p>
+            <div><div className="eyebrow"><span className="eyebrow-line" /> LIQUIDACIÓN NAVIDEÑA</div><h2>Todo con <em>20% menos.</em></h2></div>
+            <p>Precios especiales en todo el catálogo. Aprovechá ahora: las unidades son limitadas y no habrá reposición garantizada.</p>
           </div>
           <div className="catalog-toolbar">
             <div className="category-tabs" aria-label="Filtrar por categoría">
