@@ -6,6 +6,7 @@ import { getShippingSettingsPublic, getStoredOcaCredentials, getStoredAndreaniCr
 import { quoteOca, OcaError } from '../services/oca'
 import { quoteAndreani, AndreaniError } from '../services/andreani'
 import { shippingCartFingerprint } from '../services/shipping-fingerprint'
+import { applyDecemberLiquidationPrice } from '../services/december-liquidation'
 
 export const shippingRouter = Router()
 shippingRouter.get('/methods', async (_req, res) => res.json({ data: await getShippingSettingsPublic() }))
@@ -49,7 +50,7 @@ shippingRouter.post('/quotes', quoteLimiter, async (req, res) => {
     if (product.stock < item.quantity) return res.status(409).json({ error: { code: 'SHIPPING_STOCK_CHANGED', message: 'No hay stock suficiente para uno o más productos.' } })
     weightGrams += product.weightGrams * item.quantity
     volumeCm3 += product.packageLengthCm * product.packageWidthCm * product.packageHeightCm * item.quantity
-    subtotalArs += product.priceArs * item.quantity
+    subtotalArs += applyDecemberLiquidationPrice(product.priceArs) * item.quantity
   }
   try {
     const option = input.provider === 'OCA'

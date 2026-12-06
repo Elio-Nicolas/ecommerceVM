@@ -170,7 +170,7 @@ export default function App() {
 
   return (
     <div className="site-shell">
-      <div className="announcement">Comprá online <span>·</span> Entrega según disponibilidad</div>
+      <div className="announcement">LIQUIDACIÓN NAVIDEÑA <span>·</span> 20% OFF EN TODOS LOS PRODUCTOS <span>·</span> SOLO DURANTE DICIEMBRE</div>
       <header className="header">
         <a className="brand" href="#" aria-label="Tu TiendaVM inicio">
           <LocationMark />
@@ -190,13 +190,20 @@ export default function App() {
       </header>
 
       <main>
+        <section className="holiday-campaign" aria-label="Liquidación navideña de diciembre">
+          <span className="holiday-kicker">ESPECIAL NAVIDAD 2026</span>
+          <strong>Liquidamos diciembre</strong>
+          <span className="holiday-discount">20% OFF</span>
+          <p>En todos los productos · Hasta agotar stock</p>
+          <a href="#catalogo">Ver ofertas <ArrowIcon /></a>
+        </section>
         <section className="hero">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-line" /> TECNOLOGÍA PARA TU DÍA A DÍA</div>
-            <h1>Pequeñas ideas.<br /><em>Grandes soluciones.</em></h1>
-            <p>Descubrí gadgets, accesorios y tecnología inteligente que hacen tu día más simple.</p>
-            <a className="primary-button" href="#catalogo">Explorar productos <ArrowIcon /></a>
-            <div className="hero-note"><span className="note-dot" /> Selección de productos prácticos y funcionales</div>
+            <div className="eyebrow"><span className="eyebrow-line" /> LIQUIDACIÓN DE FIN DE AÑO</div>
+            <h1>Esta Navidad,<br /><em>comprá mejor.</em></h1>
+            <p>Renová tus gadgets y accesorios con un 20% de descuento en toda la tienda. Precios especiales por diciembre.</p>
+            <a className="primary-button" href="#catalogo">Aprovechar el 20% OFF <ArrowIcon /></a>
+            <div className="hero-note"><span className="note-dot" /> Promoción válida durante diciembre o hasta agotar stock</div>
           </div>
           <div className="hero-visual hero-video-visual">
             <video
@@ -249,8 +256,8 @@ export default function App() {
 
         <section className="catalog-section" id="catalogo">
           <div className="section-heading">
-            <div><div className="eyebrow"><span className="eyebrow-line" /> NUESTRA SELECCIÓN</div><h2>Encontrá algo <em>que te sirva.</em></h2></div>
-            <p>Soluciones simples, tecnología práctica y esos productos que no sabías que necesitabas.</p>
+            <div><div className="eyebrow"><span className="eyebrow-line" /> LIQUIDACIÓN NAVIDEÑA</div><h2>Todo con <em>20% menos.</em></h2></div>
+            <p>Precios especiales en todo el catálogo. Aprovechá ahora: las unidades son limitadas y no habrá reposición garantizada.</p>
           </div>
           <div className="catalog-toolbar">
             <div className="category-tabs" aria-label="Filtrar por categoría">
@@ -267,6 +274,7 @@ export default function App() {
                     <img src={product.image} alt={product.name} loading="lazy" />
                     {product.stock <= 0 && <span className="product-stock-overlay">SIN STOCK</span>}
                     {product.badge && <span className="product-badge">{product.badge}</span>}
+                    {product.stock > 0 && <span className="seasonal-product-badge">LIQUIDACIÓN · 20% OFF</span>}
                     <span className="quick-view">Vista rápida <ArrowIcon /></span>
                   </button>
                   <div className="product-info">
@@ -282,9 +290,9 @@ export default function App() {
           ) : <div className="empty-results"><strong>No encontramos productos.</strong><span>Probá con otra búsqueda o categoría.</span><button onClick={() => { setQuery(''); setCategory('Todos') }}>Ver todos los productos</button></div>}
         </section>
 
-        <section className="closing-banner">
-          <div><span className="eyebrow">TECNOLOGÍA SIN COMPLICACIONES</span><h2>Lo útil también<br /><em>puede sorprender.</em></h2></div>
-          <a href="#catalogo" className="banner-link">Descubrí la selección <ArrowIcon /></a>
+        <section className="closing-banner holiday-closing-banner">
+          <div><span className="eyebrow">ÚLTIMAS UNIDADES · DICIEMBRE 2026</span><h2>Regalate tecnología<br /><em>al mejor precio.</em></h2></div>
+          <a href="#catalogo" className="banner-link">Ver liquidación <ArrowIcon /></a>
           <span className="banner-decoration">TV</span>
         </section>
       </main>
@@ -357,7 +365,11 @@ export default function App() {
             <div className="product-page-copy">
               <span className="product-category">{selected.category}</span>
               <h1>{selected.name}</h1>
-              <strong className="product-page-price">{formatPrice(selected.price)}</strong>
+              <div className="product-page-pricing">
+                {selected.oldPrice && <del>{formatPrice(selected.oldPrice)}</del>}
+                <strong className="product-page-price">{formatPrice(selected.price)}</strong>
+                {selected.oldPrice && <span>20% OFF</span>}
+              </div>
               <p>{selected.description}</p>
               <div className={selected.stock > 0 ? 'product-availability available' : 'product-availability unavailable'}>
                 {selected.stock > 0 ? `Disponible · ${selected.stock} unidades en stock` : 'Producto sin stock'}

@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { Prisma } from '@prisma/client'
 import { z } from 'zod'
 import { prisma } from '../lib/prisma'
+import { applyDecemberLiquidation } from '../services/december-liquidation'
 
 export const productsRouter = Router()
 
@@ -45,7 +46,7 @@ productsRouter.get('/', async (req, res) => {
   ])
 
   res.json({
-    data: items.map(({ costPriceArs: _privateCost, ...item }) => item),
+    data: items.map(({ costPriceArs: _privateCost, ...item }) => applyDecemberLiquidation(item)),
     pagination: {
       page: query.page,
       limit: query.limit,
@@ -67,5 +68,5 @@ productsRouter.get('/:slug', async (req, res) => {
   }
 
   const { costPriceArs: _privateCost, ...publicProduct } = product
-  res.json({ data: publicProduct })
+  res.json({ data: applyDecemberLiquidation(publicProduct) })
 })
