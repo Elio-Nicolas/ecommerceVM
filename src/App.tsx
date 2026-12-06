@@ -170,7 +170,7 @@ export default function App() {
 
   return (
     <div className="site-shell">
-      <div className="announcement">Comprá online <span>·</span> Entrega según disponibilidad</div>
+      <div className="announcement">LIQUIDACIÓN NAVIDEÑA <span>·</span> 20% OFF EN TODOS LOS PRODUCTOS <span>·</span> SOLO DURANTE DICIEMBRE</div>
       <header className="header">
         <a className="brand" href="#" aria-label="Tu TiendaVM inicio">
           <LocationMark />
