@@ -1,5 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
+import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import App from './App'
 import AdminPanel from './AdminPanel'
 import AdminOrders from './AdminOrders'
@@ -23,5 +25,7 @@ const isPaymentReturnRoute = !isAdminRoute
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     {isPaymentReturnRoute ? <PaymentReturnPage orderId={paymentOrderId!} outcome={paymentOutcome as 'success' | 'failure' | 'pending'} provider={paymentProvider} /> : isAdminOrdersRoute ? <AdminOrders />  : isAdminSalesRoute ? <AdminSales /> : isAdminProfitabilityRoute ? <AdminProfitability /> : isAdminRoute ? <AdminPanel /> : <App />}
+    <Analytics />
+    <SpeedInsights />
   </React.StrictMode>,
 )
