@@ -1,6 +1,6 @@
 const CAMPAIGN_START = '2026-12-01'
 const CAMPAIGN_END = '2027-01-01'
-export const DECEMBER_LIQUIDATION_DISCOUNT_PERCENT = 20
+export const DECEMBER_LIQUIDATION_DISCOUNT_PERCENT = 40
 
 export function isDecemberLiquidationActive(now = new Date()): boolean {
   const parts = new Intl.DateTimeFormat('en-CA', {
